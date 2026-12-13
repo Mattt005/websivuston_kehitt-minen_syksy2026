@@ -1,4 +1,4 @@
-{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -10,6 +10,62 @@ body {
 }
 
 header {
-    box-shadow: 0 2px 5x rgba(0, 0, 0, 0.1);
-    
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1rem;
+    color: #333;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+#hero {
+    padding-top: 2rem;
+    min-height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("img portada.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 0 1rem;
+    }
+
+    #hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .cta-button {
+        background-color: #ff6f61;
+        color: white;
+        border: none;
+        padding: 1rem 2rem;
+        
+   
+    }
