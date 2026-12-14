@@ -1,63 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Tikitatoos</title>
+    <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header>
     <nav>
-      <div class="logo">dead Rose Garden</div>
+      <div class="logo">Tikitattoo</div>
       <ul class="nav-links">
-        <li><a href="#">Etusivu</a></li>
-        <li><a href="#">Esittely</a></li>
-        <li><a href="#">Galleria</a></li>
-        <li><a href="#">Hinnasto</a></li>
+        <li><a href="#" class="tab-link active" onclick="openTab(event, 'etusivu')">Etusivu</a></li>
+        <li><a href="#" class="tab-link" onclick="openTab(event, 'galleria')">Galleria</a></li>
+        <li><a href="#" class="tab-link" onclick="openTab(event, 'esittely')">Esittely</a></li>
+        <li><a href="#" class="tab-link" onclick="openTab(event, 'hinnasto')">Hinnasto</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
-    <section id="hero">
-      <h1>Tatuoinnit juuri sinulle</h1>
-      <p>Paras asiakaspalvelu koko Suomessa</p>
-      <button class="cta-button">Galleria</button>
-    </section>
+    <!-- pestaña 1: home -->
+    <div id="etusivu" class="tab-content active">
+      <section id="hero">
+        <h1>Tatuoinnit juuri sinulle</h1>
+        <p>Yli 30 vuotta kokemusta - Old School & Blackwork</p>
+        <button class="cta-button" onclick="openTab(event, 'galleria')">Katso Galleria</button>
+      </section>
 
-    <section id="Galleria">
-      <h2>Galleria</h2>
-      <div class="gallery-grid">
-        <div class="Gallery-card">
-          <img src="img1.jpg" alt="tattoo1">
-        </div>
-      </div>
-      <div class="gallery-grid">
-        <div class="Gallery-card">
-          <img src="img1.jpg" alt="tattoo1">
-        </div>
-      </div>
-      <div class="gallery-grid">
-        <div class="Gallery-card">
-          <img src="img1.jpg" alt="tattoo1">
-        </div>
-      </div>
-    </section>
+      <section id="Yhteystiedot" class="box-section">
+        <h2>Yhteystiedot & Ajanvaraus</h2>
+        <p class="info-text">Osoite: Randomkatu 35, Vantaa | Avoinna: Ti - La 11:00 - 18:00</p>
+        <form>
+          <input type="text" placeholder="Nimi" required>
+          <input type="email" placeholder="Sähköposti" required>
+          <textarea rows="4" placeholder="Kerro ideastasi, koosta ja sijainnista..." required></textarea>
+          <button type="submit" class="cta-button">Lähetä viesti</button>
+        </form>
+      </section>
+    </div>
 
-    <section id="Yhteystiedot">
-      <h2>Yhteystiedot</h2>
-      <form>
-        <input type="text" placeholder="Nimi" required>
-        <input type="email" placeholder="Sähköposti" required>
-        <textarea placeholder="Viesti" required></textarea>
-        <button type="submit">Lähetä</button>
-      </form>
-    </section>
+      <!-- pestaña 2: galleria -->
+    <div id="galleria" class="tab-content">
+      <section class="box-section">
+        <h2>Galleria</h2>
+        <p class="info-text">Tuoreimmat tatuoinnit suoraan studiosta:</p>
+        <div class="gallery-grid">
+          <div class="gallery-card">
+            <img src="im1.jpg" alt="tattoo1">
+          </div>
+          <div class="gallery-card">
+            <img src="img2.jpg" alt="tattoo2">
+          </div>
+          <div class="gallery-card">
+            <img src="img3.jpg" alt="tattoo3">
+          </div>
+        </div>
+      </section>
+    </div>
+
+      <!-- pestaña 3: esittely -->
+    <div id="esittely" class="tab-content">
+      <section class="box-section">
+        <h2>Tatuoijan Esittely</h2>
+        <div class="artist-profile">
+          <img src="artista.jpg" alt="Tatuoija">
+          <div>
+            <h3>Adrián Mendez</h3>
+            <p>Tervetuloa! Olen tehnyt tatuointeja intohimolla jo yli 30 vuotta.</p>
+            <p>Erikoisalaani ovat perinteinen old school, tumma realismi sekä vahvat mustavalkoiset linjat. Jokainen kuva piirretään uniikkina juuri sinulle.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+      <!-- pestaña 4: hinnasto -->
+    <div id="hinnasto" class="tab-content">
+      <section class="box-section">
+        <h2>Hinnasto</h2>
+        <p class="info-text">Hinnat ovat arvioita. Lopullinen hinta sovitaan aina ennen ajanvarausta.</p>
+        <table class="price-table">
+          <tr>
+            <th>Tatuoinnin koko</th>
+            <th>Hinta-arvio</th>
+          </tr>
+          <tr>
+            <td>Minimiveloitus (pienet tekstit / symbolit)</td>
+            <td>80 €</td>
+          </tr>
+          <tr>
+            <td>Pieni kuva (n. 5 - 10 cm)</td>
+            <td>100 € - 180 €</td>
+          </tr>
+          <tr>
+            <td>Keskikokoinen kuva (n. 10 - 20 cm)</td>
+            <td>200 € - 350 €</td>
+          </tr>
+          <tr>
+            <td>Koko päivän sessio</td>
+            <td>550 €</td>
+          </tr>
+        </table>
+        <p class="note">* Varausmaksu 50 € vähennetään tatuoinnin loppusummasta. K-18.</p>
+      </section>
+    </div>
   </main>
 
   <footer>
-    <p>&copy;Dead Rose Garden. All rights reserved.</p>
+    <p>&copy; 2004-2026 Tikitattoo. Kaikki oikeudet pidätetään.</p>
   </footer>
+
+  <!-- script para cambiar la pestaña -->
+  <script>
+    function openTab(evt, tabName) {
+      evt.preventDefault();
+      
+      //esconde todas las pestañas
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(content => content.classList.remove('active'));
+
+      //saca el color de los enlaces 
+      const links = document.querySelectorAll('.tab-link');
+      links.forEach(link => link.classList.remove('active'));
+
+      //muestra la elegida
+      document.getElementById(tabName).classList.add('active');
+      
+      //marca el botón del menú correspondiente
+      const activeNav = document.querySelector(`.tab-link[onclick*="${tabName}"]`);
+      if (activeNav) activeNav.classList.add('active');
+    }
+  </script>
 </body>
 </html>

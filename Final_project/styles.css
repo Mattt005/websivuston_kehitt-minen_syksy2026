@@ -1,16 +1,23 @@
+@import url('https://googleapis.com');
+
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
 }
 
 body {
+    background-color: #0d0d0d;
+    color: #e0e0e0;
+    font-family: "Trebuchet MS", Verdana, sans-serif;
     line-height: 1.6;
 }
 
+/* header y navegación */
 header {
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    background-color: #000000;
+    border-bottom: 3px double #990000;
 }
 
 nav {
@@ -18,33 +25,58 @@ nav {
     justify-content: space-between;
     align-items: center;
     padding: 1rem 2rem;
-    max-width: 1200px;
+    max-width: 1000px;
     margin: 0 auto;
+    flex-wrap: wrap;
 }
 
 .logo {
-    font-size: 1.5rem;
+    font-family: "Cinzel Decorative", serif;
+    font-size: 2rem;
     font-weight: bold;
-    color: #333;
+    color: #cc0000;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px #330000;
 }
 
 .nav-links {
     display: flex;
     list-style: none;
-    gap: 1rem;
-    color: #333;
+    gap: 0.5rem;
 }
 
 .nav-links a {
     text-decoration: none;
-    color: #333;
-    font-weight: 500;
+    color: #cccccc;
+    background-color: #1a1a1a;
+    border: 1px solid #444;
+    padding: 0.5rem 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
 }
 
+.nav-links a:hover,
+.nav-links a.active {
+    background-color: #990000;
+    color: #ffffff;
+    border-color: #ff3333;
+}
+
+/* CONTROL DE PESTAÑAS */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* portada */
 #hero {
-    padding-top: 2rem;
-    min-height: 100vh;
-    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("img portada.jpg");
+    min-height: 65vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.85)), url("img portada.jpg");
     background-size: cover;
     background-position: center;
     display: flex;
@@ -52,20 +84,240 @@ nav {
     justify-content: center;
     align-items: center;
     text-align: center;
-    color: white;
-    padding: 0 1rem;
+    padding: 2rem 1rem;
+    border-bottom: 3px double #990000;
+}
+
+#hero h1 {
+    font-family: "Cinzel Decorative", serif;
+    font-size: 3.2rem;
+    color: #ffffff;
+    text-shadow: 3px 3px #800000;
+    margin-bottom: 0.5rem;
+}
+
+#hero p {
+    color: #d4af37; /* Dorado viejo */
+    font-size: 1.1rem;
+}
+
+/* botones old school */
+.cta-button {
+    background-color: #990000;
+    color: #ffffff;
+    border: 2px outset #ff4d4d;
+    padding: 0.8rem 1.8rem;
+    font-family: inherit;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 1.5rem;
+}
+
+.cta-button:hover {
+    background-color: #cc0000;
+}
+
+/* contenedores */
+.box-section {
+    max-width: 950px;
+    margin: 2.5rem auto;
+    padding: 2rem;
+    background-color: #161616;
+    border: 3px double #660000;
+    box-shadow: 6px 6px 0px #000000;
+}
+
+.box-section h2 {
+    font-family: "Cinzel Decorative", serif;
+    font-size: 2rem;
+    color: #d4af37;
+    text-align: center;
+    border-bottom: 1px dashed #555;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+.info-text {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #bbb;
+}
+
+/* galleria */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.gallery-card {
+    background-color: #000000;
+    border: 3px solid #333;
+    padding: 5px;
+}
+
+.gallery-card:hover {
+    border-color: #cc0000;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+
+/* esittely */
+.artist-profile {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.artist-profile img {
+    width: 220px;
+    height: 260px;
+    object-fit: cover;
+    border: 3px solid #990000;
+}
+
+.artist-profile div {
+    flex: 1;
+    min-width: 250px;
+}
+
+.artist-profile h3 {
+    color: #cc0000;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.artist-profile p {
+    margin-bottom: 1rem;
+}
+
+/* hinnasto */
+.price-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+}
+
+.price-table th,
+.price-table td {
+    border: 1px solid #444;
+    padding: 0.9rem;
+    text-align: left;
+}
+
+.price-table th {
+    background-color: #2b0000;
+    color: #d4af37;
+}
+
+.note {
+    font-size: 0.85rem;
+    color: #888;
+}
+
+/* contacto */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+form input,
+form textarea {
+    background-color: #0a0a0a;
+    border: 1px solid #555;
+    color: #ffffff;
+    padding: 0.8rem;
+    font-family: inherit;
+}
+
+form input:focus,
+form textarea:focus {
+    outline: none;
+    border-color: #cc0000;
+}
+
+/* footer */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 3rem;
+    background-color: #000000;
+    border-top: 1px solid #333;
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/*responsive*/
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .logo {
+        font-size: 1.4rem;
+        text-align: center;
+    }
+
+    .nav-links {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links li {
+        flex: 1 1 45%;
+        text-align: center;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 0.7rem 0.5rem;
+    }
+
+    #hero {
+        min-height: 50vh;
+        padding: 2rem 1rem;
     }
 
     #hero h1 {
-        font-size: 3rem;
-        margin-bottom: 1rem;
+        font-size: 2.1rem;
     }
 
-    .cta-button {
-        background-color: #ff6f61;
-        color: white;
-        border: none;
-        padding: 1rem 2rem;
-        
-   
+    .box-section {
+        margin: 1.2rem 0.8rem;
+        padding: 1.2rem;
     }
+
+    .box-section h2 {
+        font-size: 1.6rem;
+    }
+
+    .artist-profile {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .artist-profile img {
+        width: 180px;
+        height: 210px;
+    }
+
+    .price-table th,
+    .price-table td {
+        padding: 0.6rem;
+        font-size: 0.9rem;
+    }
+}
